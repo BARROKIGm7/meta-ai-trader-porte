@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Meta AI Trader</title>
+<style>
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 20%,#1d1145,#05060f 70%);color:#eaf6ff;font-family:system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-50% -10%;background:linear-gradient(#7df9ff22 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#7df9ff22 1px,transparent 1px) 0 0/48px 48px;transform:perspective(500px) rotateX(58deg);animation:sol 3s linear infinite}
+.cristal{position:fixed;bottom:-12vh;width:var(--t);height:calc(var(--t)*1.6);left:var(--x);background:linear-gradient(150deg,#7df9ffcc,#b18cff55 45%,#ff7bd5cc);clip-path:polygon(50% 0,100% 30%,72% 100%,28% 100%,0 30%);animation:monte var(--d) linear infinite;animation-delay:var(--r);opacity:.65}
+.chaine{display:flex;align-items:center;justify-content:center}
+.chaine span{width:2.1rem;height:2.1rem;border:2px solid #7df9ff;border-radius:7px;display:grid;place-items:center;font:700 .7rem ui-monospace,monospace;animation:bloc 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.3s)}
+.chaine span+span{margin-left:1.1rem;position:relative}.chaine span+span::before{content:"";position:absolute;right:100%;width:1.1rem;border-top:2px dashed #b18cff;margin-right:2px}
+.chaine .casse{border-color:#ff5c8a;color:#ff5c8a;transform:rotate(14deg)}
+@keyframes sol{to{background-position:0 48px,48px 0}}
+@keyframes monte{to{transform:translateY(-125vh) rotate(320deg)}}
+@keyframes bloc{40%{box-shadow:0 0 18px #7df9ff;background:#7df9ff33}}
+@keyframes saute{0%,90%,100%{transform:none;text-shadow:none}92%{transform:translateX(-7px) skewX(9deg)}95%{transform:translateX(7px) skewX(-9deg)}}
+main{position:relative;perspective:900px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;text-align:center;padding:1rem;box-sizing:border-box}
+h1{margin:0;font-size:clamp(5rem,24vw,13rem);line-height:1;letter-spacing:.05em;background:linear-gradient(100deg,#7df9ff,#b18cff,#ff7bd5,#ffe27a,#7df9ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:reflet 5s linear infinite,saute 4s steps(1) infinite;filter:drop-shadow(0 0 22px #7a5cff88)}
+.carte{width:min(17rem,70vw);border-radius:22px;padding:5px;background:linear-gradient(140deg,#7df9ff,#b18cff,#ff7bd5);animation:flotte 4s ease-in-out infinite;box-shadow:0 0 50px #b18cff88;transform-style:preserve-3d}
+.carte div{border-radius:18px;background:#0b0d1e;padding:.6rem}
+img{width:100%;display:block}
+p{margin:.2rem;max-width:30rem}
+a{display:inline-block;margin:.3rem;padding:.7rem 1.2rem;border:1px solid #7df9ff;border-radius:999px;color:#eaf6ff;text-decoration:none}
+a:hover,a:focus{background:#7df9ff22}
+@keyframes reflet{to{background-position:250% 0}}
+@keyframes flotte{0%,100%{transform:rotateY(-18deg)}50%{transform:translateY(-12px) rotateY(18deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<i class="cristal" aria-hidden="true" style="--x:4%;--t:26px;--d:13s;--r:-2s"></i><i class="cristal" aria-hidden="true" style="--x:14%;--t:14px;--d:9s;--r:-6s"></i><i class="cristal" aria-hidden="true" style="--x:23%;--t:34px;--d:17s;--r:-11s"></i><i class="cristal" aria-hidden="true" style="--x:37%;--t:12px;--d:11s;--r:-4s"></i><i class="cristal" aria-hidden="true" style="--x:58%;--t:18px;--d:15s;--r:-9s"></i><i class="cristal" aria-hidden="true" style="--x:69%;--t:38px;--d:19s;--r:-3s"></i><i class="cristal" aria-hidden="true" style="--x:81%;--t:16px;--d:10s;--r:-7s"></i><i class="cristal" aria-hidden="true" style="--x:92%;--t:28px;--d:14s;--r:-12s"></i>
+<main>
+  <h1 id="code">···</h1>
+  <div class="carte"><div><img src="boubou.webp" alt="Boubou"></div></div>
+  <div class="chaine" aria-hidden="true"><span style="--i:0">4</span><span style="--i:1">0</span><span class="casse" style="--i:2">✕</span><span style="--i:3">4</span></div>
+  <p><b id="titre">Recherche du serveur…</b></p>
+  <p id="texte">Un instant.</p>
+  <p><a href="">Réessayer</a><a href="https://barrokigm7.github.io/" rel="noopener noreferrer">Rejoindre WAPPπY</a></p>
+</main>
+<script>
+// Le serveur est-il allumé ? On essaie de charger une de ses images.
+const SERVEUR = "https://fsociety.tail5e833c.ts.net";
+const dire = (code, titre, texte) => { document.getElementById("code").textContent = code; document.getElementById("titre").textContent = titre; document.getElementById("texte").textContent = texte; };
+const image = new Image();
+const eteint = () => dire("404", "Ce bloc n'est plus sur la chaîne.", "Le serveur est éteint pour le moment.");
+const limite = setTimeout(() => { image.onload = image.onerror = null; eteint(); }, 9000);
+image.onload = () => { clearTimeout(limite); dire("ON", "Serveur allumé.", "Ouverture de la connexion…"); location.replace(SERVEUR); };
+image.onerror = () => { clearTimeout(limite); eteint(); };
+image.src = SERVEUR + "/static/icone-192.png?t=" + Date.now();
+</script>
+</body>
+</html>
